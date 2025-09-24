@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Samthings Studio PH</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span>Samthings</span>
+                    <span class="studios-text"><em>Studio</em></span>
+                </a>
+            </div>
+            <div class="user-actions">
+                <a href="#" aria-label="Search" id="search-toggle"><i class="fas fa-search"></i></a>
+                <a href="javascript:void(0)" aria-label="Account" onclick="openSignIn()">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" aria-label="Cart"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+
+            <div class="search-bar" id="search-bar">
+                <input type="text" placeholder="Search products..." />
+                <button id="search-close"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="signin-overlay" id="signinOverlay">
+        <div class="signin-box">
+            <button class="close-btn" onclick="closeSignIn()">✕</button>
+            <h2>Cloudnine Studios</h2>
+            <h3>Sign in</h3>
+            <p>Enter your email and we'll send you a verification code</p>
+            <input type="email" id="signinEmail" placeholder="Email" class="signin-input">
+            <button class="continue-btn">Continue</button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="product-details-container">
+            <div class="product-image-section">
+                <img id="product-image" src="" alt="" class="product-large-image">
+            </div>
+            <div class="product-info-section">
+                <h1 id="product-title" class="product-title"></h1>
+                <p id="product-price" class="product-price"></p>
+                
+                <div class="product-size-selector">
+                    <label for="size">Size</label>
+                    <select id="size" name="size">
+                    </select>
+                </div>
+                
+                <div class="product-quantity-selector">
+                    <label for="quantity">Quantity</label>
+                    <div class="quantity-input">
+                        <button class="quantity-minus">-</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button class="quantity-plus">+</button>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <button class="add-to-cart-btn" onclick="addToCart()">Add to cart</button>
+                    <button class="buy-now-btn">Pay with PayPal</button>
+                    <a href="#" class="more-options">More payment options</a>
+                </div>
+                
+                <div class="product-description">
+                    <p class="description-text"><strong>LIMITED EDITION</strong></p>
+                    <p class="description-text">Locally Made PH</p>
+                    <p class="description-text">Soft & Comfy - Made for everyday use</p>
+                </div>
+                
+                <div class="product-share">
+                    <a href="#">Share <i class="fas fa-share-alt"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Samthings Studio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const products = {
+            'raw-denim-japanese-loose-fit-black': {
+                name: 'Raw Denim Japanese Loose Fit Black',
+                price: '₱1,499.99 PHP',
+                image: 'images/black jeans1.jpg.png',
+                sizes: ['Small', 'Medium', 'Large', 'X-Large']
+            },
+            'raw-selvedge-denim-loose-fit-blue-indigo': {
+                name: 'Raw Selvedge Denim Loose Fit Blue Indigo',
+                price: '₱1,099.99 PHP',
+                image: 'images/Blue indigo2.jpg.png',
+                sizes: ['Small', 'Medium', 'Large', 'X-Large']
+            },
+            'pleated-raw-denim-pants': {
+                name: 'Pleated Raw Denim Pants',
+                price: '₱1,800.99 PHP',
+                image: 'images/denim pants.png',
+                sizes: ['Small', 'Medium', 'Large']
+            },
+            'old-school-camo-pants': {
+                name: 'Old School Camo Pants',
+                price: '₱899.99 PHP',
+                image: 'images/Vintage camo4.png',
+                sizes: ['Small', 'Medium', 'Large']
+            },
+            'y2k-cargo-jorts': {
+                name: 'y2k Cargo Jorts',
+                price: '₱599.99 PHP',
+                image: 'images/y2k jorts5.png',
+                sizes: ['Small', 'Medium', 'Large']
+            },
+            'cdg-comme-des-garcons-tee': {
+                name: 'CDG COMME des GARCONS Tee',
+                price: '₱1,599.99 PHP',
+                image: 'images/black tee.png',
+                sizes: ['Small', 'Medium', 'Large', 'X-Large']
+            },
+            'polo-ralph-lauren-big-logo-brown': {
+                name: 'Polo Ralph Lauren Big Logo Brown',
+                price: '₱1,299.99 PHP',
+                image: 'images/polo3.png',
+                sizes: ['Small', 'Medium', 'Large']
+            },
+            'polo-ralph-lauren-blue-pinstripe-oxford': {
+                name: 'Polo Ralph Lauren Blue Pinstripe Oxford',
+                price: '₱700.99 PHP',
+                image: 'images/longsleeves2.png',
+                sizes: ['Small', 'Medium', 'Large']
+            },
+            'henley-sweater': {
+                name: 'Henley sweater',
+                price: '₱750.99 PHP',
+                image: 'images/sweater4.png',
+                sizes: ['Small', 'Medium', 'Large']
+            },
+            'hoodie-in-coffee': {
+                name: 'Hoodie in Coffee',
+                price: '₱1,499.99 PHP',
+                image: 'images/cloudnine-hoodie.jpg',
+                sizes: ['Small', 'Medium', 'Large', 'X-Large']
+            },
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id');
+        const product = products[productId];
+
+        if (product) {
+            document.getElementById('product-image').src = product.image;
+            document.getElementById('product-image').alt = product.name;
+            document.getElementById('product-title').textContent = product.name;
+            document.getElementById('product-price').textContent = product.price;
+
+            const sizeSelector = document.getElementById('size');
+            sizeSelector.innerHTML = '';
+            product.sizes.forEach(size => {
+                const option = document.createElement('option');
+                option.value = size.toLowerCase();
+                option.textContent = size;
+                sizeSelector.appendChild(option);
+            });
+        } else {
+            document.querySelector('.product-details-container').innerHTML = '<h2>Product not found.</h2>';
+        }
+
+       
+        const quantityMinus = document.querySelector('.quantity-minus');
+        const quantityPlus = document.querySelector('.quantity-plus');
+        const quantityInput = document.getElementById('quantity');
+
+        if (quantityMinus && quantityPlus && quantityInput) {
+            quantityMinus.addEventListener('click', () => {
+                let currentVal = parseInt(quantityInput.value);
+                if (currentVal > 1) {
+                    quantityInput.value = currentVal - 1;
+                }
+            });
+
+            quantityPlus.addEventListener('click', () => {
+                let currentVal = parseInt(quantityInput.value);
+                quantityInput.value = currentVal + 1;
+            });
+        }
+    </script>
+    
+    <script>
+        const searchToggle = document.getElementById('search-toggle');
+        const searchBar = document.getElementById('search-bar');
+        const searchClose = document.getElementById('search-close');
+
+        searchToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            searchBar.style.display = 'flex';
+        });
+
+        searchClose.addEventListener('click', () => {
+            searchBar.style.display = 'none';
+        });
+
+        
+        document.addEventListener('click', (e) => {
+            if (!searchBar.contains(e.target) && !searchToggle.contains(e.target)) {
+                searchBar.style.display = 'none';
+            }
+        });
+    </script>
+
+    <script>
+        const accountIcon = document.querySelector('.fa-user'); 
+        const signinOverlay = document.getElementById('signinOverlay');
+
+        function openSignIn() {
+            signinOverlay.style.display = 'flex';
+        }
+
+        function closeSignIn() {
+            signinOverlay.style.display = 'none'; 
+        }
+
+        accountIcon.addEventListener('click', (e) => {
+            e.preventDefault();
+            openSignIn();
+        });
+    </script>
+    
+    <script>
+        function addToCart() {
+            const productName = document.getElementById('product-title').textContent.trim();
+            const productPrice = document.getElementById('product-price').textContent.trim();
+            const productImage = document.getElementById('product-image').src;
+            const productQuantity = parseInt(document.getElementById('quantity').value);
+
+            const item = {
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: productQuantity
+            };
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(item);
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            window.location.href = 'cart.html';
+        }
+    </script>
+</body>
+</html>

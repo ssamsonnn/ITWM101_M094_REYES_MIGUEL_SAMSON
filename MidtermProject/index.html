@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samthings Studio PH</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="#">
+                    <span>Samthings</span>
+                    <span class="studios-text"><em>Studio</em></span>
+                </a>
+            </div>
+           <div class="user-actions">
+    <a href="#" aria-label="Search" id="search-toggle"><i class="fas fa-search"></i></a>
+   <a href="javascript:void(0)" aria-label="Account" onclick="openSignIn()">
+  <i class="fas fa-user"></i>
+</a>
+    <a href="cart.html" aria-label="Cart"><i class="fas fa-shopping-bag"></i></a>
+</div>
+
+
+<div class="search-bar" id="search-bar">
+    <input type="text" placeholder="Search products..." />
+    <button id="search-close"><i class="fas fa-times"></i></button>
+</div>
+
+        </div>
+    </header>
+
+    
+<div class="signin-overlay" id="signinOverlay">
+  <div class="signin-box">
+    <button class="close-btn" onclick="closeSignIn()">✕</button>
+    <h2>Cloudnine Studios</h2>
+    <h3>Sign in</h3>
+    <p>Enter your email and we'll send you a verification code</p>
+
+    <input type="email" id="signinEmail" placeholder="Email" class="signin-input">
+    <button class="continue-btn">Continue</button>
+  </div>
+</div>
+
+
+    
+<div class="signin-overlay" id="signinOverlay">
+  <div class="signin-box">
+    <button class="close-btn" onclick="closeSignIn()">✕</button>
+    <h2>Sign In</h2>
+    <button class="signin-btn google">Continue with Google</button>
+    <button class="signin-btn facebook">Continue with Facebook</button>
+    <button class="signin-btn email">Continue with Email</button>
+  </div>
+</div>
+
+
+    <main class="main-content">
+        <section class="product-grid">
+            <div class="product-container">
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/black jeans1.jpg.png" alt="Denim Japanese">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=raw-denim-japanese-loose-fit-black" data-product-id="raw-denim-japanese-loose-fit-black">Raw Denim Japanese Loose Fit Black</a>
+                    </p>
+                    <p class="product-name">₱1,499.99 PHP</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/Blue indigo2.jpg.png" alt="Denim Blue">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=raw-selvedge-denim-loose-fit-blue-indigo" data-product-id="raw-selvedge-denim-loose-fit-blue-indigo">Raw Selvedge Denim Loose Fit Blue Indigo</a>
+                    </p>
+                    <p class="product-name">₱1,099.99 PHP</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/denim pants.png" alt="Pleated Denim">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=pleated-raw-denim-pants" data-product-id="pleated-raw-denim-pants">Pleated Raw Denim Pants</a>
+                    </p>
+                    <p class="product-name">₱1,800.99 PHP</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/Vintage camo4.png" alt="Camo Pants">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=old-school-camo-pants" data-product-id="old-school-camo-pants">Old School Camo Pants</a>
+                    </p>
+                    <p class="product-name">₱899.99 PHP</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/y2k jorts5.png" alt="Y2K Jorts">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=y2k-cargo-jorts" data-product-id="y2k-cargo-jorts">y2k Cargo Jorts</a>
+                    </p>
+                    <p class="product-name">₱599.99 PHP</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/black tee.png" alt="OG Classic Tee">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=cdg-comme-des-garcons-tee" data-product-id="cdg-comme-des-garcons-tee">CDG COMME des GARCONS Tee</a>
+                    </p>
+                    <p class="product-name">₱1,599.99 PHP</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/polo3.png" alt="Polo Ralph Lauren Big Logo Brown">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=polo-ralph-lauren-big-logo-brown" data-product-id="polo-ralph-lauren-big-logo-brown">Polo Ralph Lauren Big Logo Brown</a>
+                    </p>
+                    <p class="product-name">₱1,299.99 PHP</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/longsleeves2.png" alt="Polo Longsleeve">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=polo-ralph-lauren-blue-pinstripe-oxford" data-product-id="polo-ralph-lauren-blue-pinstripe-oxford">Polo Ralph Lauren Blue Pinstripe Oxford</a>
+                    </p>
+                    <p class="product-name">₱700.99 PHP</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="images/sweater4.png" alt="Henley sweater">
+                    </div>
+                    <p class="product-name">
+                        <a href="product-details.html?id=henley-sweater" data-product-id="henley-sweater">Henley sweater</a>
+                    </p>
+                    <p class="product-name">₱750.99 PHP</p>
+                </div>
+
+                <div class="product-card ad-carousel-container">
+    <div class="carousel-slide" id="ad-carousel-slide">
+        <img src="images/ads1.png" alt="Promo Ad 1">
+        <img src="images/ads2.png" alt="Promo Ad 2">
+        <img src="images/ads3.png" alt="Promo Ad 3">
+    </div>
+</div>
+                
+            </div>
+        </section>
+    </main>
+    
+
+    <footer class="footer">
+        <p>&copy; 2025 Samthings Studio. All rights reserved.</p>
+    </footer>
+    
+    <script>
+    
+    const searchToggle = document.getElementById('search-toggle');
+    const searchBar = document.getElementById('search-bar');
+    const searchClose = document.getElementById('search-close');
+
+    searchToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        searchBar.style.display = 'flex';
+    });
+
+    searchClose.addEventListener('click', () => {
+        searchBar.style.display = 'none';
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!searchBar.contains(e.target) && !searchToggle.contains(e.target)) {
+            searchBar.style.display = 'none';
+        }
+    });
+
+    
+    const signinOverlay = document.getElementById('signinOverlay');
+    function openSignIn() {
+        signinOverlay.style.display = 'flex';
+    }
+
+    function closeSignIn() {
+        signinOverlay.style.display = 'none';
+    }
+
+   
+    document.addEventListener('DOMContentLoaded', () => {
+        const carouselSlide = document.getElementById('ad-carousel-slide');
+        if (carouselSlide) {
+            const images = carouselSlide.querySelectorAll('img');
+            const imageCount = images.length;
+            let currentIndex = 0;
+            const slideInterval = 3000;
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % imageCount;
+                carouselSlide.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+
+            setInterval(nextSlide, slideInterval);
+        }
+    });
+</script>
+
+</body>
+</html>

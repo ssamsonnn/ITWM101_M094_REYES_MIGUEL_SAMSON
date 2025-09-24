@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Samthings Studio PH</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span>Samthings</span>
+                    <span class="studios-text"><em>Studio</em></span>
+                </a>
+            </div>
+            <div class="user-actions">
+                <a href="#" aria-label="Search" id="search-toggle"><i class="fas fa-search"></i></a>
+                <a href="javascript:void(0)" aria-label="Account" onclick="openSignIn()">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" aria-label="Cart"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+            <div class="search-bar" id="search-bar">
+                <input type="text" placeholder="Search products..." />
+                <button id="search-close"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="signin-overlay" id="signinOverlay">
+        <div class="signin-box">
+            <button class="close-btn" onclick="closeSignIn()">✕</button>
+            <h2>Cloudnine Studios</h2>
+            <h3>Sign in</h3>
+            <p>Enter your email and we'll send you a verification code</p>
+            <input type="email" id="signinEmail" placeholder="Email" class="signin-input">
+            <button class="continue-btn">Continue</button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="cart-section">
+            <h1 id="cart-title">Your Shopping Bag</h1>
+            <div id="cart-container">
+                </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Samthings Studio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        
+        function redirectToCheckout() {
+            window.location.href = 'checkout.html';
+        }
+
+        
+        const searchToggle = document.getElementById('search-toggle');
+        const searchBar = document.getElementById('search-bar');
+        const searchClose = document.getElementById('search-close');
+        
+        searchToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            searchBar.style.display = 'flex';
+        });
+
+        searchClose.addEventListener('click', () => {
+            searchBar.style.display = 'none';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!searchBar.contains(e.target) && !searchToggle.contains(e.target)) {
+                searchBar.style.display = 'none';
+            }
+        });
+
+        const signinOverlay = document.getElementById('signinOverlay');
+        function openSignIn() {
+            signinOverlay.style.display = 'flex';
+        }
+
+        function closeSignIn() {
+            signinOverlay.style.display = 'none';
+        }
+        
+       
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartContainer = document.getElementById('cart-container');
+            const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cartItems.length === 0) {
+               
+                cartContainer.innerHTML = `
+                    <div class="empty-cart-container">
+                        <h2>Your cart is empty</h2>
+                        <a href="index.html" class="continue-shopping-link">Continue shopping</a>
+                        <div class="account-prompt">
+                            <h3>Have an account?</h3>
+                            <a href="javascript:void(0)" onclick="openSignIn()">Log in to check out faster.</a>
+                        </div>
+                    </div>
+                `;
+            } else {
+               
+                let total = 0;
+                const cartItemsHTML = cartItems.map(item => {
+                    const priceValue = parseFloat(item.price.replace('₱', '').replace(',', '').replace(' PHP', ''));
+                    const itemTotal = priceValue * item.quantity;
+                    total += itemTotal;
+                    return `
+                        <div class="cart-item">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="item-details">
+                                <h3>${item.name}</h3>
+                                <div class="cart-quantity-selector">
+                                    <button class="quantity-minus" data-name="${item.name}">-</button>
+                                    <span class="quantity-value">${item.quantity}</span>
+                                    <button class="quantity-plus" data-name="${item.name}">+</button>
+                                </div>
+                                <p>${item.price}</p>
+                                <button class="remove-item-btn" data-name="${item.name}">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                cartContainer.innerHTML = `
+                    <div class="cart-with-items">
+                        <div class="cart-items-list">${cartItemsHTML}</div>
+                        <div class="cart-summary">
+                            <div class="summary-line">
+                                <span>Subtotal</span>
+                                <span>₱${total.toFixed(2)} PHP</span>
+                            </div>
+                            <button class="checkout-btn" onclick="redirectToCheckout()">Checkout</button>
+                            <a href="index.html" class="continue-shopping">or Continue Shopping</a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            
+            document.querySelectorAll('.quantity-minus').forEach(button => {
+                button.addEventListener('click', () => {
+                    const itemName = button.dataset.name;
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const itemIndex = cart.findIndex(item => item.name === itemName);
+
+                    if (itemIndex > -1) {
+                        if (cart[itemIndex].quantity > 1) {
+                            cart[itemIndex].quantity--;
+                        } else {
+                            cart.splice(itemIndex, 1);
+                        }
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        location.reload();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.quantity-plus').forEach(button => {
+                button.addEventListener('click', () => {
+                    const itemName = button.dataset.name;
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const itemIndex = cart.findIndex(item => item.name === itemName);
+
+                    if (itemIndex > -1) {
+                        cart[itemIndex].quantity++;
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        location.reload();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.remove-item-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const itemName = button.dataset.name;
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const itemIndex = cart.findIndex(item => item.name === itemName);
+
+                    if (itemIndex > -1) {
+                        cart.splice(itemIndex, 1);
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        location.reload();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
