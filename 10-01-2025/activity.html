@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Grade Calculator</h1>
+    <div class="main-content">
+      
+      <div class="image-container">
+        <img src="images/grades pic.png" alt="Grade A+" />
+      </div>
+
+     
+      <div class="form-container">
+        <h2>Student Grade</h2>
+        <p>Fill out to calculate your average.</p>
+        <form id="gradeForm">
+          <label for="studentName">Student Name:</label>
+          <input type="text" id="studentName" placeholder="Enter student name" required>
+
+          <label for="prelim">Prelim Grade:</label>
+          <input type="number" id="prelim" min="0" max="100" required>
+
+          <label for="midterm">Midterm Grade:</label>
+          <input type="number" id="midterm" min="0" max="100" required>
+
+          <label for="semiFinal">Semi-Final Grade:</label>
+          <input type="number" id="semiFinal" min="0" max="100" required>
+
+          <label for="final">Final Grade:</label>
+          <input type="number" id="final" min="0" max="100" required>
+
+         
+          <div class="form-buttons">
+            <div class="btn-group">
+              <button type="button" id="getAverage">Get Total Average</button>
+              <button type="reset" id="reset">Reset</button>
+            </div>
+          </div>
+        </form>
+        <p class="note">
+          Note: The total average is computed from all 4 grading periods.<br>
+          Please make sure all grades are entered correctly.
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="resultModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Your Grades Result!</h2>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
